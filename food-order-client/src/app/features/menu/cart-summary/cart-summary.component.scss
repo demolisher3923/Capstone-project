@@ -1,0 +1,16 @@
+.cart-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.total {
+  font-weight: 700;
+  margin: 1rem 0;
+}
+
+.full-width {
+  width: 100%;
+}

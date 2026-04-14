@@ -1,0 +1,11 @@
+/Users/ajay/Projects/Capstone project/FoodOrderSystem.BusinessLayer/bin/Debug/net10.0/FoodOrderSystem.BusinessLayer.deps.json
+/Users/ajay/Projects/Capstone project/FoodOrderSystem.BusinessLayer/bin/Debug/net10.0/FoodOrderSystem.BusinessLayer.dll
+/Users/ajay/Projects/Capstone project/FoodOrderSystem.BusinessLayer/bin/Debug/net10.0/FoodOrderSystem.BusinessLayer.pdb
+/Users/ajay/Projects/Capstone project/FoodOrderSystem.BusinessLayer/obj/Debug/net10.0/FoodOrderSystem.BusinessLayer.GeneratedMSBuildEditorConfig.editorconfig
+/Users/ajay/Projects/Capstone project/FoodOrderSystem.BusinessLayer/obj/Debug/net10.0/FoodOrderSystem.BusinessLayer.AssemblyInfoInputs.cache
+/Users/ajay/Projects/Capstone project/FoodOrderSystem.BusinessLayer/obj/Debug/net10.0/FoodOrderSystem.BusinessLayer.AssemblyInfo.cs
+/Users/ajay/Projects/Capstone project/FoodOrderSystem.BusinessLayer/obj/Debug/net10.0/FoodOrderSystem.BusinessLayer.csproj.CoreCompileInputs.cache
+/Users/ajay/Projects/Capstone project/FoodOrderSystem.BusinessLayer/obj/Debug/net10.0/FoodOrderSystem.BusinessLayer.dll
+/Users/ajay/Projects/Capstone project/FoodOrderSystem.BusinessLayer/obj/Debug/net10.0/refint/FoodOrderSystem.BusinessLayer.dll
+/Users/ajay/Projects/Capstone project/FoodOrderSystem.BusinessLayer/obj/Debug/net10.0/FoodOrderSystem.BusinessLayer.pdb
+/Users/ajay/Projects/Capstone project/FoodOrderSystem.BusinessLayer/obj/Debug/net10.0/ref/FoodOrderSystem.BusinessLayer.dll

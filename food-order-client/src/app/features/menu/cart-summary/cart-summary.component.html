@@ -1,0 +1,26 @@
+<mat-card>
+  <h3>Cart Summary</h3>
+
+  @if (items.length === 0) {
+    <p>Your cart is empty.</p>
+  } @else {
+    @for (item of items; track item.id) {
+      <div class="cart-row">
+        <span>{{ item.menuItemName }} x {{ item.quantity }}</span>
+        <span>{{ item.totalPrice | currency:'INR' }}</span>
+        <button mat-button color="warn" (click)="remove.emit(item.id)">Remove</button>
+      </div>
+    }
+
+    <div class="total">Total: {{ grandTotal | currency:'INR' }}</div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Delivery Address</mat-label>
+      <input matInput [(ngModel)]="deliveryAddress" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" [disabled]="placingOrder || !deliveryAddress.trim()" (click)="submitOrder()">
+      {{ placingOrder ? 'Placing Order...' : 'Place Order' }}
+    </button>
+  }
+</mat-card>

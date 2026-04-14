@@ -1,0 +1,25 @@
+<div class="grid">
+  @for (item of filteredItems; track item.id) {
+    <mat-card>
+      @if (item.imageUrl) {
+        <img [src]="item.imageUrl" [alt]="item.name" />
+      }
+      <mat-card-content>
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.description }}</p>
+        <p><strong>{{ item.price | currency:'INR' }}</strong></p>
+        <p>Stock: {{ item.stockQuantity }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <div class="qty-controls">
+          <button mat-button type="button" (click)="decrease(item)" [disabled]="item.stockQuantity === 0">-</button>
+          <span>{{ getQuantity(item.id) }}</span>
+          <button mat-button type="button" (click)="increase(item)" [disabled]="item.stockQuantity === 0">+</button>
+        </div>
+        <button mat-raised-button color="primary" (click)="addItem(item)" [disabled]="item.stockQuantity === 0">
+          Add to Cart
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>

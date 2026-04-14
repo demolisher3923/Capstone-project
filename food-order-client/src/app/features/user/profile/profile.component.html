@@ -1,0 +1,96 @@
+<mat-card class="profile-card">
+  <h2>My Profile</h2>
+
+  @if (loading) {
+    <p>Loading profile...</p>
+  } @else {
+    <section class="profile-header">
+      <img [src]="profileImagePreview" alt="Profile image" class="profile-image" />
+      <div>
+        <h3>{{ displayName }}</h3>
+        <p>{{ displayEmail }}</p>
+      </div>
+    </section>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="fullName" />
+          @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+            <mat-error>Full name is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Phone Number</mat-label>
+          <input matInput formControlName="phoneNumber" />
+          @if (form.controls.phoneNumber.touched && form.controls.phoneNumber.invalid) {
+            <mat-error>Phone number must be exactly 10 digits.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Gender</mat-label>
+          <mat-select formControlName="gender">
+            <mat-option value="Male">Male</mat-option>
+            <mat-option value="Female">Female</mat-option>
+            <mat-option value="Other">Other</mat-option>
+            <mat-option value="Prefer not to say">Prefer not to say</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Address</mat-label>
+        <textarea matInput rows="2" formControlName="address"></textarea>
+        @if (form.controls.address.touched && form.controls.address.invalid) {
+          <mat-error>Address is required and must be at least 8 characters.</mat-error>
+        }
+      </mat-form-field>
+
+      <label class="label">Profile Image (JPG/PNG)</label>
+      <input type="file" (change)="onProfileImageChange($event)" accept=".png,.jpg,.jpeg" />
+      @if (imageError) {
+        <p class="error">{{ imageError }}</p>
+      }
+
+      <label class="label">Interests / Categories</label>
+      <div class="checkbox-grid" formArrayName="interests">
+        @for (interest of interestsList; track interest; let i = $index) {
+          <mat-checkbox [formControlName]="i">{{ interest }}</mat-checkbox>
+        }
+      </div>
+      @if (!hasSelectedInterest && form.touched) {
+        <p class="error">Please select at least one interest.</p>
+      }
+
+      <label class="label">Preferred Contact Method</label>
+      <mat-radio-group formControlName="preferredContactMethod" class="radio-group">
+        <mat-radio-button value="Email">Email</mat-radio-button>
+        <mat-radio-button value="Phone">Phone</mat-radio-button>
+        <mat-radio-button value="SMS">SMS</mat-radio-button>
+      </mat-radio-group>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Notes</mat-label>
+        <textarea matInput rows="3" formControlName="notes"></textarea>
+        @if (form.controls.notes.touched && form.controls.notes.invalid) {
+          <mat-error>Minimum 10 characters required.</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid || !hasSelectedInterest || !!imageError || saving">
+          {{ saving ? 'Saving...' : 'Update Profile' }}
+        </button>
+        <button mat-button type="button" (click)="cancel()" [disabled]="loading || saving">Cancel</button>
+      </div>
+    </form>
+  }
+</mat-card>

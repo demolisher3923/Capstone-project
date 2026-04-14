@@ -1,0 +1,4 @@
+<mat-form-field appearance="outline" class="search-field">
+  <mat-label>Search dishes or category</mat-label>
+  <input matInput [(ngModel)]="searchTerm" (input)="updateFilter()" placeholder="e.g. burger, beverages" />
+</mat-form-field>

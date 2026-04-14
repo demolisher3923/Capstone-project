@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FoodOrderSystem.Api/FoodOrderSystem.Api.csproj" />
+  <Project Path="FoodOrderSystem.BusinessLayer/FoodOrderSystem.BusinessLayer.csproj" />
+  <Project Path="FoodOrderSystem.DataAccessLayer/FoodOrderSystem.DataAccessLayer.csproj" />
+</Solution>

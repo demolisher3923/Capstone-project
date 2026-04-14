@@ -1,0 +1,27 @@
+<section class="menu-wrapper">
+  <div class="menu-column">
+    <h2>Food Menu</h2>
+    <app-menu-filter></app-menu-filter>
+    <app-menu-grid [items]="menuItems" (addToCart)="addToCart($event)"></app-menu-grid>
+  </div>
+
+  <div class="cart-column">
+    @if (!isLoggedIn) {
+      <div class="login-note">
+        <p>Login to use cart and place orders.</p>
+        <a mat-raised-button color="primary" routerLink="/login">Login</a>
+      </div>
+    } @else if (!isUser) {
+      <div class="login-note">
+        <p>Admin can manage menu, users, and orders, but cannot place orders.</p>
+      </div>
+    } @else {
+      <app-cart-summary
+        [items]="cartItems"
+        [placingOrder]="placingOrder"
+        (remove)="removeCartItem($event)"
+        (placeOrder)="placeOrder($event)">
+      </app-cart-summary>
+    }
+  </div>
+</section>
